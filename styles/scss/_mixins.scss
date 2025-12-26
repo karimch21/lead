@@ -1,0 +1,21 @@
+@use "./variables" as vars;
+
+@mixin font($font_name, $file_name, $weight, $style) {
+  @font-face {
+    font-family: $font_name;
+    src:
+      url($file_name) format("woff2"),
+      url($file_name) format("woff"),
+      url($file_name) format("ttf");
+    font-weight: #{$weight};
+    font-style: #{$style};
+  }
+}
+
+@mixin flexGrid($justify: space-between, $align: center, $direction: row, $wrap: nowrap) {
+  display: flex;
+  align-items: $align;
+  justify-content: $justify;
+  flex-wrap: $wrap;
+  flex-direction: $direction;
+}
